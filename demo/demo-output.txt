@@ -1,0 +1,3 @@
+Human approval recorded for INV-201
+Worker exited after ledger commit, before completing the job
+PASS: restart completed the job with exactly one simulated ledger entry

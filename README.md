@@ -1,29 +1,26 @@
 # Crash-Resilient Invoice Agent
 
-Durable SQLite jobs, human approval, and idempotent simulated ledger writes.
+A small, local demonstration of durable invoice processing with explicit human approval and idempotent ledger writes.
 
-## Run and verify
+## Tech stack
 
-Use Python 3.10 or newer. From this folder run:
+- Python 3.10+
+- SQLite through Python's standard-library `sqlite3` module
+
+## Run
+
+From this project folder:
 
 ```powershell
 python demo.py
 ```
 
-The default run uses the Python standard library and synthetic data. It raises an error if a check fails.
+## Verified result
 
-## Verified demo output
+The demo simulates a worker exiting after committing a ledger row but before completing its job. A restart completes the approved job without duplicating that row. The run passed, as did `python -m compileall -q demo.py`.
 
-```text
-Human approval recorded for INV-201
-Worker exited after ledger commit, before completing the job
-PASS: restart completed the job with exactly one simulated ledger entry
-```
+Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-The simulated ledger uses SQLite. No payment provider or funds are involved.
-
-## Publish
-
-Follow [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md).
+Uses synthetic invoice data and a simulated SQLite ledger. No payment provider or funds are involved. This is a demonstration, not a production accounting system.
